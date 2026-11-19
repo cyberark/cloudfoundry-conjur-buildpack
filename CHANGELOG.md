@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-11-20
 ### Changed
 - Dropped support for the deprecated `cflinuxfs3` (Ubuntu Bionic) stack. The
   buildpack now targets `cflinuxfs4` (Ubuntu Jammy 22.04) exclusively, in line
@@ -302,7 +303,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - The first tagged version.
 
-[Unreleased]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.4...HEAD
+[Unreleased]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.7...v2.5.0
+[2.4.7]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.6...v2.4.7
+[2.4.6]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.5...v2.4.6
+[2.4.5]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.4...v2.4.5
 [2.4.4]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.3...v2.4.4
 [2.4.3]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.1...v2.4.2
