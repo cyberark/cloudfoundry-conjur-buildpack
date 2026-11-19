@@ -12,12 +12,14 @@ RUN apt-get update && \
                        openssl \
                        ruby-dev
 
-# Install the Cloud Foundry CLI
-RUN wget -q https://packages.cloudfoundry.org/debian/cli.cloudfoundry.org.key && \
-    apt-key add cli.cloudfoundry.org.key && \
-    echo "deb https://packages.cloudfoundry.org/debian stable main" > /etc/apt/sources.list.d/cloudfoundry-cli.list && \
-    apt-get update && \
-    apt-get install -y cf-cli
+RUN git config --system --add safe.directory "$WD_PATH"
+
+ARG SYS_DOMAIN=""
+RUN if [ -n "${SYS_DOMAIN}" ]; then \
+      wget -q -O /tmp/cf10.tar.gz "https://cli-updates.${SYS_DOMAIN}/tanzu_cf_cli/cf10-cli-linux-amd64.tar.gz" && \
+      tar -xzf /tmp/cf10.tar.gz -C /usr/local/bin && \
+      rm /tmp/cf10.tar.gz; \
+    fi
 
 # Install ruby dependencies
 RUN mkdir -p "$TEST_PATH" && \

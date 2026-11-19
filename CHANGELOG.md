@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Changed
+- Dropped support for the deprecated `cflinuxfs3` (Ubuntu Bionic) stack. The
+  buildpack now targets `cflinuxfs4` (Ubuntu Jammy 22.04) exclusively, in line
+  with Elastic Application Runtime (EAR) 10.4 which removes `cflinuxfs3`
+  entirely.
+- Bumped the CF buildpack Go dependency (`manifest.yml`, `lib/install_go.sh`)
+  from Go 1.25.12 to Go 1.26.10 (cflinuxfs4).
+- Replaced the CF CLI v8 (`cf8-cli`) in the test Docker image with the Tanzu CF CLI v10.
+- Re-enabled the E2E Jenkins stage targeting `isv_ci_tas_srt_10_4` (EAR 10.4),
+  replacing the disabled `isv_ci_tas_srt_5_0` entry.
+
 ## [2.4.7] - 2026-11-17
 ### Security
 - Updated Go to 1.26.10.

@@ -26,7 +26,7 @@ module BuildpackWorld
   end
 
   def admin_password
-    'ADmin123!!!!'
+    ENV.fetch('CONJUR_ADMIN_PASSWORD')
   end
 
   def ci_user

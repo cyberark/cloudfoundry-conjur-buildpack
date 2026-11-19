@@ -30,8 +30,8 @@ After('@BUILD_DIR') do
 end
 
 def reset_root_policy
-  login = 'admin'
-  password = 'ADmin123!!!!'
+  login = ENV.fetch('CONJUR_ADMIN_LOGIN', 'admin')
+  password = ENV.fetch('CONJUR_ADMIN_PASSWORD')
   Conjur::API.new_from_key(
       login,
       Conjur::API.login(login, password)

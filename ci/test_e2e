@@ -3,22 +3,14 @@
 # Remote Integration Test Runner
 #
 # This runs only e2e features, which are those dependent on
-# access to a remote PCF instance. Run this script from the `bin`
-# directory with `summon ./test_e2e`, with
-# proper summon credentials.
+# access to a remote PCF instance.
 #
 
 cd "$(dirname "$0")"
 # shellcheck disable=SC1091
 . ./utils
 
-function cleanup(){
-  if [[ -z "${compute_ip:-}" ]]; then
-    ipmanager remove "${compute_ip}" || true
-  fi
-  finish
-}
-trap cleanup EXIT
+trap finish EXIT
 
 # Allow hammerfile path to be overidden, but default to hammerfile.json
 # in the root of the repo.
@@ -27,13 +19,17 @@ export HAMMERFILE="${HAMMERFILE:-"${HAMMERFILE_DEFAULT}"}"
 
 if [[ -r "${HAMMERFILE}" ]]; then
   getISVCFCreds
-  addComputeIPToIPManager || { sleep 30; addComputeIPToIPManager; }
 else
   echo "Hammerfile not detected"
 fi
 
 # First, check for summon variables
 : "${CF_API_ENDPOINT?"Error: Need to set CF_API_ENDPOINT"}"
+
+# The test image installs the Tanzu CF CLI v10 from the foundation's update server
+SYS_DOMAIN="${CF_API_ENDPOINT#https://api.}"
+SYS_DOMAIN="${SYS_DOMAIN%/}"
+export SYS_DOMAIN
 
 setup_env
 build_test_images

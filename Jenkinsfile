@@ -29,7 +29,14 @@ pipeline {
   options {
     timestamps()
     buildDiscarder(logRotator(numToKeepStr: '30'))
-    lock resource: "tas-infra"
+  }
+
+  parameters {
+    booleanParam(
+      name: 'RUN_E2E_TESTS',
+      defaultValue: false,
+      description: 'Run end-to-end tests against a provisioned EAR 10.4 environment. Provisioning the environment can take several hours.'
+    )
   }
 
   environment {
@@ -121,23 +128,31 @@ pipeline {
           }
         }
 
-        // Disabled as allocateTas isn't currently available.
-        // stage('End To End Tests') {
-        //   steps {
-        //     script {
-        //       env.INFRAPOOL_JENKINS_HOME = env.JENKINS_HOME
-        //       allocateTas.withTas(infrapool, 'isv_ci_tas_srt_5_0'){
-        //         infrapool.agentSh 'summon -f ./ci/secrets.yml ./ci/test_e2e'
-        //         sh 'mkdir -p tests/integration/reports/e2e'
-        //         infrapool.agentGet(
-        //           from: 'tests/integration/reports/e2e/*.xml',
-        //           to: 'tests/integration/reports/e2e/'
-        //         )
-        //         junit 'tests/integration/reports/e2e/*.xml'
-        //       }
-        //     }
-        //   }
-        // }
+        stage('End To End Tests') {
+          when {
+            expression { params.RUN_E2E_TESTS }
+          }
+          steps {
+            script {
+              env.INFRAPOOL_JENKINS_HOME = env.JENKINS_HOME
+              lock('tas-infra') {
+                try {
+                  allocateTas(infrapool, 'isv_ci_tas_srt_10_4')
+                  waitForTas(infrapool)
+                  infrapool.agentSh 'summon -f ./ci/secrets.yml ./ci/test_e2e'
+                  sh 'mkdir -p tests/integration/reports/e2e'
+                  infrapool.agentGet(
+                    from: 'tests/integration/reports/e2e/*.xml',
+                    to: 'tests/integration/reports/e2e/'
+                  )
+                  junit 'tests/integration/reports/e2e/*.xml'
+                } finally {
+                  destroyTas(infrapool)
+                }
+              }
+            }
+          }
+        }
 
         stage('Unit Tests') {
           stages {
