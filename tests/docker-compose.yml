@@ -1,10 +1,14 @@
 services:
   tester:
-    build: .
+    build:
+      context: .
+      args:
+        SYS_DOMAIN: ${SYS_DOMAIN:-}
     image: buildpack-tester
     environment:
       BUILDPACK_BUILD_DIR: /cyberark/cloudfoundry-conjur-buildpack/conjur_buildpack #tests run against the code in this directory
       CF_STACK: cflinuxfs4
+      CONJUR_ADMIN_PASSWORD: ${CONJUR_ADMIN_PASSWORD:-ADmin123!!!!}
       CF_API_ENDPOINT:
       CF_ADMIN_PASSWORD:
       BRANCH_NAME:
@@ -13,18 +17,15 @@ services:
 
   postgres:
     image: postgres:15
-    container_name: postgres_database
     environment:
       POSTGRES_HOST_AUTH_METHOD: password
       POSTGRES_PASSWORD: SuperSecretPg
-    ports:
-      - 8432:5432
 
   conjur:
     image: cyberark/conjur
     command: server -a cucumber -f /empty.yml
     environment:
-      CONJUR_ADMIN_PASSWORD: ADmin123!!!!
+      CONJUR_ADMIN_PASSWORD: ${CONJUR_ADMIN_PASSWORD:-ADmin123!!!!}
       DATABASE_URL: postgres://postgres:SuperSecretPg@postgres/postgres
       CONJUR_DATA_KEY: 'WMfApcDBtocRWV+ZSUP3Tjr5XNU+Z2FdBb6BEezejIs='
     depends_on:

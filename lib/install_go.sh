@@ -5,14 +5,12 @@
 
 set -euo pipefail
 
-if [ "${CF_STACK}" == "cflinuxfs3" ]; then
-    GO_VERSION="1.25.2"
-    GO_SHA256="385184a62bdcb565860663d365e2b28cdfbb6919d4439dae7e5cc87694a3dca6"
-elif [ "${CF_STACK}" == "cflinuxfs4" ]; then
-    GO_VERSION="1.25.12"
-    GO_SHA256="72adea67aa47ec63a07a301b958a60ea3ac7ca7ec80a39fd4533a4c26a4cbb90"
+if [ "${CF_STACK}" == "cflinuxfs4" ]; then
+    GO_VERSION="1.26.10"
+    GO_SHA256="0d91aef8517873581736811f5e6218dba8c7ff7f884c82c2cbfacba77204c13d"
 else
-  echo "       **ERROR** Unsupported stack"
+  echo "       **ERROR** Unsupported stack: ${CF_STACK}"
+  echo "                 Supported stacks: cflinuxfs4"
   echo "                 See https://docs.cloudfoundry.org/devguide/deploy-apps/stacks.html for more info"
   exit 1
 fi

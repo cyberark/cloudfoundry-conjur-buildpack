@@ -9,8 +9,8 @@ services:
 
   tester:
     image: bats/bats:1.2.1
+    platform: linux/amd64
     working_dir: /cyberark
     volumes:
       - ../..:/cyberark
-      - ./test:/cyberark/test
       - ./temp_clone_dir:/tools

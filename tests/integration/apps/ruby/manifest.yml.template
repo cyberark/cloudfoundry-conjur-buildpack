@@ -1,6 +1,7 @@
 ---
 applications:
 - name: ruby-app
+  stack: cflinuxfs4
   env:
     CONJUR_BUILDPACK_BYPASS_SERVICE_CHECK: true
   buildpacks:

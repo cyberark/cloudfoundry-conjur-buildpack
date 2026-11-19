@@ -1,3 +1,7 @@
+# frozen_string_literal: true
+
+require 'English'
+
 Given('I create an org and space') do
   login_to_pcf
   cf_ci_org
@@ -24,7 +28,11 @@ When('I push a {string} app with the {string} buildpack') do |language, buildpac
     else
       create_offline_app_manifest
     end
-    ShellSession.execute("cf push #{@app_name} --random-route; cf logs #{@app_name} --recent")
+    push_output = `cf push #{@app_name} --random-route 2>&1`
+    push_status = $CHILD_STATUS.exitstatus
+    puts push_output
+    puts `cf logs #{@app_name} --recent 2>&1`
+    raise "cf push #{@app_name} failed with exit status #{push_status}" unless push_status.zero?
   end
 end
 

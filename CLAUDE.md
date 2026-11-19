@@ -77,7 +77,7 @@ buildpack.
 - `tests/` — Cucumber integration suite (`tests/integration/`) and shell unit
   tests for the profile.d script (`tests/retrieve-secrets/`).
 - `manifest.yml` — buildpack-packager metadata: Go dependency versions/SHAs
-  per CF stack (`cflinuxfs3`/`cflinuxfs4`) and packaged file list.
+  per CF stack (`cflinuxfs4`) and packaged file list.
 - `package.sh`, `upload.sh`, `unpack.sh`, `utils.sh` — packaging/release
   helper scripts.
 - `Dockerfile.packager` — image used to run `buildpack-packager`.

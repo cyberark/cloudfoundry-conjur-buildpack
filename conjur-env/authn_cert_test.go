@@ -285,10 +285,10 @@ func TestAuthenticateWithCert_Success(t *testing.T) {
 	})
 	srv := startMTLSServer(t, bundle, handler)
 
-	login := "host/data/vm-workloads/vm-01"
+	hostID := "host/data/vm-workloads/vm-01"
 	token, err := authenticateWithCert(
 		srv.URL, "conjur", "acme-vm",
-		login,
+		hostID,
 		bundle.clientCertPEM, bundle.clientKeyPEM,
 		bundle.caCertPEM,
 	)

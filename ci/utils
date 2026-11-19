@@ -50,38 +50,11 @@ function start_conjur {
 }
 
 
-function addComputeIPToIPManager(){
-  announce "Adding TAS Compute IP to IPManager"
-  pushd "$(git rev-parse --show-toplevel)" >/dev/null
-    compute_ip="$(docker run \
-      --rm \
-      -e HAMMERFILE \
-      --volume "${PWD}:${PWD}" \
-      --workdir "${PWD}" \
-      registry.tld/tanzuclis \
-        ./ci/get_compute_ip)"
-    ipmanager add "${compute_ip}"
-  popd > /dev/null
-  echo "Done"
-}
-
-# Add or remove IP from IPManager's allow list
-function ipmanager(){
-  verb="${1:-add}"
-  ip="${2}"
-  echo "IPmanager: ${verb} ${ip}"
-  curl \
-  --silent \
-  --show-error \
-  --fail \
-  -X POST  \
-  -H "Content-Type: application/json" \
-  -d "{\"sharedsecret\":\"${IPMANAGER_TOKEN}\", \"ip\":\"${ip}\", \"expiry_hours\": \"2\"}" \
-  https://ipmanager.itp.conjur.net/${verb}ip
-}
-
 function getISVCFCreds(){
   announce "Configuring ISV TAS cluster via hammerfile"
+  if [[ "$(jq -r 'type' "${HAMMERFILE}")" == "string" ]]; then
+    jq -r '.' "${HAMMERFILE}" > "${HAMMERFILE}.tmp" && mv "${HAMMERFILE}.tmp" "${HAMMERFILE}"
+  fi
   # The hammerfile is written to the root of the repo
   # So need to run from the root so its accessible
   # within the container.
