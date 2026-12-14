@@ -3,7 +3,7 @@ module github.com/cyberark/cloudfoundry-conjur-buildpack/conjur-env
 go 1.26.10
 
 require (
-	github.com/cyberark/conjur-api-go v0.17.1
+	github.com/cyberark/conjur-api-go v0.23.0
 	github.com/cyberark/summon v0.13.1
 	github.com/stretchr/testify v1.12.1
 )

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-14
+### Security
+- Updated conjur-api-go to v0.23.0.
+
 ## [2.5.0] - 2026-11-20
 ### Changed
 - Dropped support for the deprecated `cflinuxfs3` (Ubuntu Bionic) stack. The
@@ -303,7 +307,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - The first tagged version.
 
-[Unreleased]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.7...v2.5.0
 [2.4.7]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.6...v2.4.7
 [2.4.6]: https://github.com/cyberark/cloudfoundry-conjur-buildpack/compare/v2.4.5...v2.4.6
