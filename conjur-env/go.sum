@@ -38,6 +38,8 @@ github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d/go.mod h1:6QX/PXZ
 github.com/bmatcuk/doublestar v1.1.1/go.mod h1:UD6OnuiIn0yFxxA2le/rnRU1G4RaI4UvFv1sNto9p6w=
 github.com/cyberark/conjur-api-go v0.17.1 h1:mvrlk6i61vE5FmW8mOSXcLJvsONlbfl07PxmSFLSSEk=
 github.com/cyberark/conjur-api-go v0.17.1/go.mod h1:eaue9zfIoVIe1GHDZk16K92JPdmfRUsL6j5RjfTY8N8=
+github.com/cyberark/conjur-api-go v0.23.0 h1:jABaQjo0QSNWHpXuMe0Kk0gt8P//Joh91P5kOBaY6p8=
+github.com/cyberark/conjur-api-go v0.23.0/go.mod h1:L9w+ViPDqBcij/iG9+U2YZPKv/JiRk8jUHYukN8AMos=
 github.com/cyberark/summon v0.13.1 h1:BE5kUrbF8GGBMWJRxDGuOwll2IaWSYvhObynkU973uQ=
 github.com/cyberark/summon v0.13.1/go.mod h1:Z5i3UXSwFX2Wd71UflUHnuFa65jNpbOkYJTA3pkJK1U=
 github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
